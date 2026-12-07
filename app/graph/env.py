@@ -1,18 +1,7 @@
 import os
 from dotenv import load_dotenv, find_dotenv
-from pathlib import Path
 import boto3
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ENV_FILE = PROJECT_ROOT / ".env"
-
-print(PROJECT_ROOT)
-print(ENV_FILE)
-#env_path = find_dotenv()
-#if not env_path:
-#    raise FileNotFoundError(".env file not found.")
-
-#load_dotenv(dotenv_path=ENV_FILE)
 load_dotenv()
 
 model_name = os.getenv("MODEL_NAME")
