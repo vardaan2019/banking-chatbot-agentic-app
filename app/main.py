@@ -122,7 +122,7 @@ async def chatbot(request: ChatRequest):
         }
     else:
         print('response is not found')
-        return {"response": result['messages'][-1].content, "execution_status": result.get('execution_status', "UNKNOWN")}
+        return {"response": result['messages'][-1], "execution_status": result.get('execution_status', "UNKNOWN")}
 
     
 
