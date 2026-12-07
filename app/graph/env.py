@@ -6,6 +6,8 @@ import boto3
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ENV_FILE = PROJECT_ROOT / ".env"
 
+print(PROJECT_ROOT)
+print(ENV_FILE)
 #env_path = find_dotenv()
 #if not env_path:
 #    raise FileNotFoundError(".env file not found.")
