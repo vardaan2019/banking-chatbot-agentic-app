@@ -5,10 +5,12 @@ from typing import Literal
 from pydantic import BaseModel, Field
 #from langchain_ollama import ChatOllama
 from langchain_aws.chat_models import ChatBedrock
+from langchain_aws import ChatBedrockConverse
 from app.graph.env import get_env_variable, get_bedrock_client
 
 #llm = ChatOllama(model="llama3.2")
 llm = ChatBedrock(model_id=get_env_variable('MODEL_NAME'), client=get_bedrock_client())
+
 
 class RoutingDecision(BaseModel):
     agent: Literal[
@@ -23,7 +25,7 @@ class RoutingDecision(BaseModel):
         description="Brief explanation for selecting this agent"
     )
 
-router_llm = llm.with_structured_output(RoutingDecision)
+#router_llm = llm.with_structured_output(RoutingDecision)
 
 
 def llm_based_coordinator(state):
@@ -49,13 +51,13 @@ def llm_based_coordinator(state):
     If you are asked for working hours, address or bank holiday then select enquiries agent only.
     If you are asked for bank rapo rate, top FD interest rate banks then select miscellaneous agent only.
     All other requests of users should be routed to fallback agent only.
-    Select the most appropriate agent.
+    Select the most appropriate agent. You need to return agent name only & nothing else.
+    The possible names of agent name can be accounts,transactions,enquiries,miscellaneous,fallback
     """
-    decision = router_llm.invoke(prompt)
+    decision = llm.invoke(prompt)
     print(f'LLM Routing decision: {decision}')
     return {
-        "selected_agent": decision.agent,
-        "reasoning": decision.reasoning,
+        "selected_agent": decision,
         "retry_count": 0,
         "execution_status": "STARTED",
         "messages": state["messages"]
