@@ -12,7 +12,8 @@ print(ENV_FILE)
 #if not env_path:
 #    raise FileNotFoundError(".env file not found.")
 
-load_dotenv(dotenv_path=ENV_FILE)
+#load_dotenv(dotenv_path=ENV_FILE)
+load_dotenv()
 
 model_name = os.getenv("MODEL_NAME")
 
