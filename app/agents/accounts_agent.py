@@ -10,6 +10,8 @@ from app.graph.data import accounts_data
 from app.graph.env import get_env_variable, get_bedrock_client
 from langchain_aws.chat_models import ChatBedrock
 import boto3
+from langchain.agents import create_agent
+
 @tool
 def get_account_details(customer_id: int) -> str:
     """Finds the account details by customer_id"""
@@ -27,9 +29,20 @@ model = ChatBedrock(model_id=get_env_variable('MODEL_NAME'), client=get_bedrock_
 model_with_tools = model.bind_tools(ALL_TOOLS)
 account_graph = None
 
+agent = create_agent(
+    model=model,
+    tools=ALL_TOOLS,
+    system_prompt="You are a helpful assistant. Please suggest get_account_details tool in case asked about account details. However, if you know the answer then don't suggest any tool to be called."
+)
+
 def account_operations_node(state: BankingState) -> dict:
     """"Performs all account related operations like giving account details, balance enquiry etc."""
-    response = model_with_tools.invoke(state["messages"])
+    #response = model_with_tools.invoke(state["messages"])
+    response = agent.invoke(
+        {
+            "messages": state["messages"]
+        }
+    )
     return {"messages": [response], "execution_status": "COMPLETED"}
 
 def route_after_account_node(state: BankingState) -> str:
