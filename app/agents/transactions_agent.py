@@ -9,7 +9,7 @@ from langchain.tools import tool
 from langchain_ollama import ChatOllama
 from langgraph.types import Command, interrupt
 from app.graph.data import accounts_data
-
+from app.graph.model import get_model_name
 
 @tool
 def deposit(customer_id: int, amount: int) -> str:
@@ -37,7 +37,7 @@ def withdraw(customer_id: int, amount: int) -> str:
 ALL_TOOLS = [deposit, withdraw]
 SENSITIVE_TOOLS = {"withdraw"}
 
-model = ChatOllama(model="llama3.2")
+model = ChatOllama(model=get_model_name())
 model_with_tools = model.bind_tools(ALL_TOOLS)
 transaction_graph = None
 
