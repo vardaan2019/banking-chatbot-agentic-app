@@ -29,5 +29,13 @@ COPY /app ./app/
 # Expose application port
 EXPOSE 9000
 
+ARG AWS_ACCESS_KEY_ID
+ARG AWS_SECRET_ACCESS_KEY
+
+ENV AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+ENV AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+
+RUN echo "Dockerfile - ACCESS_KEY_ID=$ACCESS_KEY_ID SECRET_KEY=$SECRET_KEY"
+
 # Run application
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "9000"]
+CMD ["AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID" "AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY" "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "9000"]
