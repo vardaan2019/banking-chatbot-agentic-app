@@ -3,10 +3,12 @@
 
 from typing import Literal
 from pydantic import BaseModel, Field
-from langchain_ollama import ChatOllama
+#from langchain_ollama import ChatOllama
+from langchain_aws.chat_models import ChatBedrock
+from app.graph.env import get_env_variable, get_bedrock_client
 
-#llm = ChatOllama(model="gpt-oss:120b-cloud")
-llm = ChatOllama(model="llama3.2")
+#llm = ChatOllama(model="llama3.2")
+llm = ChatBedrock(model_id=get_env_variable('MODEL_NAME'), client=get_bedrock_client())
 
 class RoutingDecision(BaseModel):
     agent: Literal[

@@ -6,13 +6,11 @@ from app.graph.state import BankingState
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import RetryPolicy
 from langchain.tools import tool
-from langchain_ollama import ChatOllama
 import os
 import json
 from dotenv import load_dotenv, find_dotenv
 from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_ollama import OllamaEmbeddings, ChatOllama
 from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableParallel, RunnablePassthrough, RunnableLambda
