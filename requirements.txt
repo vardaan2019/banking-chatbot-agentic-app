@@ -15,3 +15,5 @@ langchain[mcp]>=1.4.0
 langchain-community
 fastmcp
 mcp
+langchain-ollama
+langchain-aws

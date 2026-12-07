@@ -26,7 +26,7 @@ enquiry_graph = None
 # ---------- CONFIGURATION ----------
 AWS_REGION = get_env_variable('AWS_REGION')  # Change to your Bedrock region
 KNOWLEDGE_BASE_ID = get_env_variable('KNOWLEDGE_BASE_ID')  # Replace with your Knowledge Base ID
-MODEL_ID = ChatOllama(model=get_env_variable('MODEL_NAME'))  # Example Bedrock model
+MODEL_ID = get_env_variable('MODEL_NAME')  # Example Bedrock model
 MAX_TOKENS = 512
 TEMPERATURE = 0.5
 aws_access_key = get_env_variable('AWS_ACCESS_KEY_ID')

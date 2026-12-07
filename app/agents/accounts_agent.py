@@ -8,8 +8,9 @@ from langgraph.types import RetryPolicy
 from langchain.tools import tool
 from langchain_ollama import ChatOllama
 from app.graph.data import accounts_data
-from app.graph.model import get_model_name
-
+from app.graph.env import get_env_variable, get_bedrock_client
+from langchain_aws.chat_models import ChatBedrock
+import boto3
 @tool
 def get_account_details(customer_id: int) -> str:
     """Finds the account details by customer_id"""
@@ -20,7 +21,10 @@ def get_account_details(customer_id: int) -> str:
     return "Account not found"
 
 ALL_TOOLS = [get_account_details]
-model = ChatOllama(model=get_model_name())
+#model = ChatOllama(model=get_model_name())
+
+
+model = ChatBedrock(model_id=get_env_variable('MODEL_NAME'), client=get_bedrock_client())
 model_with_tools = model.bind_tools(ALL_TOOLS)
 account_graph = None
 

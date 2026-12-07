@@ -6,10 +6,11 @@ from app.graph.state import BankingState
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import RetryPolicy
 from langchain.tools import tool
-from langchain_ollama import ChatOllama
+#from langchain_ollama import ChatOllama
 from langgraph.types import Command, interrupt
 from app.graph.data import accounts_data
-from app.graph.model import get_model_name
+from app.graph.env import get_bedrock_client, get_env_variable
+from langchain_aws.chat_models import ChatBedrock
 
 @tool
 def deposit(customer_id: int, amount: int) -> str:
@@ -37,7 +38,9 @@ def withdraw(customer_id: int, amount: int) -> str:
 ALL_TOOLS = [deposit, withdraw]
 SENSITIVE_TOOLS = {"withdraw"}
 
-model = ChatOllama(model=get_model_name())
+#model = ChatOllama(model=get_model_name())
+model = ChatBedrock(model_id=get_env_variable('MODEL_NAME'), client=get_bedrock_client())
+
 model_with_tools = model.bind_tools(ALL_TOOLS)
 transaction_graph = None
 
