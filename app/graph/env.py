@@ -15,9 +15,11 @@ load_dotenv(dotenv_path=ENV_FILE)
 model_name = os.getenv("MODEL_NAME")
 
 def get_env_variable(var_name: str) -> str:
+    for key in os.environ.keys():
+        print(key)
     value = os.getenv(var_name)
     if value is None:
-        raise ValueError(f"{var_name} not found in .env file.")
+        raise ValueError(f"{var_name} not found in .env file...")
     return value
 
 def get_bedrock_client():
