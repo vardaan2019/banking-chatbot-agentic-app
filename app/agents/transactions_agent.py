@@ -10,6 +10,7 @@ from langgraph.types import Command, interrupt
 from app.graph.data import accounts_data
 from app.graph.env import get_bedrock_client, get_env_variable
 from langchain_aws.chat_models import ChatBedrock
+from langchain.agents import create_agent
 
 @tool
 def deposit(customer_id: int, amount: int) -> str:
@@ -39,8 +40,14 @@ SENSITIVE_TOOLS = {"withdraw"}
 
 model = ChatBedrock(model_id=get_env_variable('MODEL_NAME'), client=get_bedrock_client())
 
-model_with_tools = model.bind_tools(ALL_TOOLS)
+#model_with_tools = model.bind_tools(ALL_TOOLS)
 transaction_graph = None
+
+agent = create_agent(
+    model=model,
+    tools=ALL_TOOLS,
+    system_prompt="You have access to deposit and withdraw. When the user asks to withdraw the amount, immediately call the withdraw tool with the requested amount - do not ask the user to confirm in plain text first. A human reviewer approves or denies the withdraw  automatically before it executes, so your job is only to call the tool."
+)
 
 HITL_SYSTEM_PROMPT = SystemMessage(content=(
     "You have access to deposit and withdraw. "
@@ -53,7 +60,13 @@ HITL_SYSTEM_PROMPT = SystemMessage(content=(
 
 def transaction_operations_node(state: BankingState) -> dict:
     """"Performs all transaction related operations like deposit, withdraw etc."""
-    response = model_with_tools.invoke([HITL_SYSTEM_PROMPT] + state["messages"])
+    #response = model_with_tools.invoke([HITL_SYSTEM_PROMPT] + state["messages"])
+    response = agent.invoke(
+        {
+            "messages": state["messages"]
+        }
+    )
+
     return {"messages": [response], "execution_status": "COMPLETED"}
 
 def route_after_transaction_node(state: BankingState) -> str:
