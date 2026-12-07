@@ -55,9 +55,9 @@ def llm_based_coordinator(state):
     The possible names of agent name can be accounts,transactions,enquiries,miscellaneous,fallback
     """
     decision = llm.invoke(prompt)
-    print(f'LLM Routing decision: {decision}')
+    print(f'LLM Routing decision: {decision.content}')
     return {
-        "selected_agent": decision,
+        "selected_agent": decision.content,
         "retry_count": 0,
         "execution_status": "STARTED",
         "messages": state["messages"]
