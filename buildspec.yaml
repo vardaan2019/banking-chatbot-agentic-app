@@ -5,8 +5,8 @@ env:
   variables:
     AWS_DEFAULT_REGION: us-east-1
     AWS_ACCOUNT_ID: "211125644466"
-    ECR_REPOSITORY: banking-chatbot-agentic-app-repo
-    CONTAINER_NAME: banking-chatbot-agentic-app-container
+    ECR_REPOSITORY: zenbank-ecr-agentic-app-repo
+    CONTAINER_NAME: zenbank-chatbot-container
 
 phases:
 
